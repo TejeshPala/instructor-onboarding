@@ -17,8 +17,7 @@ exercises: 2 # exercise time in minutes # FIXME
 
 - Understand the necessity of forking the material.
 - Familiarize yourself with the forking workflow.
-- Decide on a branching model that supports customization as well as proposing
-  updates to upstream.
+- Decide on a branching model that supports customization as well as proposing updates to upstream.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -33,7 +32,8 @@ Support for other Git hosting services and their CI infrastructures is currently
 ::::::::::::::::::::
 
 :::::::::: callout
-The general process of forking a Carpentries Workbench Lesson is already [documented in the Carpentries Handbook](https://docs.carpentries.org/resources/curriculum/lesson-forks.html). Please consult this documentation to generate a fork in any of your workspaces.
+The general process of forking a Carpentries Workbench Lesson is already [documented in the Carpentries Handbook](https://docs.carpentries.org/resources/curriculum/lesson-forks.html).
+Please consult this documentation to generate a fork in any of your workspaces.
 ::::::::::::::::::
 
 ## Contributing Changes Back to Upstream Repository
@@ -42,11 +42,13 @@ Since workflows are enabled for your `main` branch without further intervention 
 
 Nevertheless, it embodies the culture of contribution that **The Carpentries** hopes to foster that materials undergo constant improvement through community feedback -- your contributions are explicitly welcomed!
 
-The following workflow assumes that you have already forked the official HPC Carpentry repository on GitHub. When cloning a repository, Git automatically configures a remote named `origin`, which refers to the repository from which you cloned (in this case, your fork).
+The following workflow assumes that you have already forked the official HPC Carpentry repository on GitHub to your account (or another workspace/organization you have access to).
+When cloning a repository, Git automatically configures a remote named `origin`, which refers to the repository from which you cloned (in this case, your fork).
 
 The official HPC Carpentry repository must then be configured as an additional remote named `upstream`.
 
 ### Configure the Git remotes
+
 First, clone your fork if you have not already done so:
 
 ```sh
@@ -71,7 +73,9 @@ origin	https://github.com/<YOUR_GITHUB_USERNAME>/hpc-intro.git (fetch)
 origin	https://github.com/<YOUR_GITHUB_USERNAME>/hpc-intro.git (push)
 ```
 
-By default, cloning your fork configures only the `origin` remote. The official HPC Carpentry repository is not automatically configured as a remote. We therefore need to add it explicitly as `upstream`.
+By default, cloning your fork configures only the `origin` remote.
+The official HPC Carpentry repository is not automatically configured as a remote.
+We therefore need to add it explicitly as `upstream`.
 
 ### Configuring `upstream`, fetching and checking out the upstream `main` branch
 
@@ -95,7 +99,9 @@ upstream	https://github.com/hpc-carpentry/hpc-intro.git (push)
 ```
 
 ::: callout
-In this workflow, use `upstream` to retrieve official changes and `origin` to publish your contributions. Do not push directly to the official repository.
+In this workflow, we use `upstream` to refer the official repository and retrieve its official changes.
+We use`origin` to refer your own fork where you can publish your contributions.
+Do not push directly to the official repository.
 :::
 
 Fetch the latest branches and commits from the official repository:
@@ -104,7 +110,8 @@ Fetch the latest branches and commits from the official repository:
 $ git fetch upstream
 ```
 
-The `upstream` remote provides access to the official HPC Carpentry repository. Fetching from this remote retrieves its latest branches and commits without modifying your local working branches.
+The `upstream` remote provides access to the official HPC Carpentry repository.
+Fetching from this remote retrieves its latest branches and commits without modifying your local working branches.
 
 With access established via `upstream`, create a new local tracking branch (e.g., `upstream-main`) based on the official repository's `main` branch:
 
@@ -129,16 +136,20 @@ $ git merge --ff-only upstream/main
 $ git switch --create <your-feature-branch>
 ```
 
-Periodically fetch changes from the upstream repository and fast-forward your local `upstream-main` branch to incorporate them. When necessary, rebase your feature branches onto the latest `upstream/main` to incorporate upstream improvements. Keep your customized `main` branch separate from upstream contribution branches to prevent site-specific modifications from entering proposed upstream changes.
+Periodically fetch changes from the upstream repository and fast-forward your local `upstream-main` branch to incorporate them.
+When necessary, rebase your feature branches onto the latest `upstream/main` to incorporate upstream improvements.
+Keep your customized `main` branch separate from upstream contribution branches to prevent site-specific modifications from entering proposed upstream changes.
 
 :::::::::: callout
 
-The fewer modifications made to the official lesson episodes, the easier it is to maintain your fork.
+The fewer modifications made to the official lesson episodes in your customized fork, the easier it is to maintain your fork.
 
 ::::::::::::::::::
 
 ### Cherry-picking modifications from your main branch
-**Keeping commits focused** and **self-contained** makes it easier to select individual changes for upstream contributions. [**Cherry-picking**](https://git-scm.com/docs/git-cherry-pick) allows you to apply a specific commit from your customized `main` branch to a feature branch based on the upstream repository.
+
+**Keeping commits focused** and **self-contained** makes it easier to select individual changes for upstream contributions.
+[**Cherry-picking**](https://git-scm.com/docs/git-cherry-pick) allows you to apply a specific commit from your customized `main` branch to a feature branch based on the upstream repository.
 
 To cherry-pick a specific commit first inspect at your modifications to your `main` branch.
 
@@ -178,6 +189,7 @@ Double-check that your contribution is self-contained by building the lesson mat
 ::::::::::::::::
 
 ### Submitting your contribution upstream
+
 Once you have cherry-picked the relevant commit and verified that the lesson builds successfully, push your feature branch to your fork:
 
 ```sh
@@ -193,13 +205,12 @@ When creating the pull request, ensure that:
 - The head repository is your fork
 - The compare branch is `clarify-ssh-key-gen`
 
-The upstream maintainers can review your proposed changes and decide whether to
-merge them.
+The upstream maintainers can review your proposed changes and decide whether to merge them.
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
 - When using cloud-based resources with Magic Castle installation, there is no need to fork materials.
-- Fork the lesson repository when workshop-specific customizations are required.
+- Fork the lesson repository when you require workshop-specific customizations.
 - Use upstream-based feature branches to prepare and submit improvements through GitHub pull requests.
 - Keep customizations minimal to simplify maintenance and synchronization with upstream.
 
