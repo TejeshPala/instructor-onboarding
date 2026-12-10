@@ -1,5 +1,5 @@
 ---
-title: "Forking the *Using HPC Systems* Repository"
+title: "Forking the *Using High-Performance Computing Systems* Repository"
 teaching: 13 # teaching time in minutes # FIXME
 exercises: 2 # exercise time in minutes # FIXME
 ---
