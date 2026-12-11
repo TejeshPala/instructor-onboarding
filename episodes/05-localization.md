@@ -295,7 +295,7 @@ Apply the following customizations to your fork of `hpc-intro` to adapt the less
     ```
     ````
 
-    When built into your lesson, this snippet will be inserted into the _Listing Available Modules_ subsection of the _Accessing software via Modules_ episode of the lesson ([location in the central version of the lesson for reference](https://hpc-carpentry.github.io/hpc-intro/15-modules.html#listing-available-modules)).
+    When built into your lesson, this snippet will be inserted into the *Listing Available Modules* subsection of the *Accessing software via Modules* episode of the lesson ([location in the central version of the lesson for reference](https://hpc-carpentry.github.io/hpc-intro/15-modules.html#listing-available-modules)).
 
 ::::::::::::::::::::::::::
 
