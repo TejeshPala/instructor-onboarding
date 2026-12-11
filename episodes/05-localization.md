@@ -31,13 +31,13 @@ Before making a customization, consider whether it helps learners **understand t
 
 ## Understanding the customization framework
 
-The [Using High-Performance Computing Systems][hpc-intro] lesson extends the standard [Carpentries Workbench][carpentries-workbench] infrastructure with a customization framework based on two components: a **base template** and a **customization template**.
+The [Using High-Performance Computing Systems][hpc-intro] lesson build on the standard [Carpentries Workbench][carpentries-workbench] infrastructure and provides a customization framework based on two components: a **base template** and a **customization template**.
 Each template is a directory containing configuration files and customized lesson content that are used by the build process when rendering the lesson material.
 
 The customization framework supports two approaches:
 
 1. **Configuration variables:** Override values used throughout the lesson episodes, such as hostnames, commands, arguments, and URLs.
-2. **Snippets:** Replace selected content blocks with RMarkdown files containing material specific to your HPC environment.
+2. **Snippets:** Replace selected content blocks with R Markdown files containing material specific to your HPC environment.
 
 The **base template** provides the default configuration *variables* and *snippets* used throughout the lesson.
 The **customization template** can selectively override these defaults without requiring changes to the original files.
@@ -53,7 +53,7 @@ This directory contains two examples:
 2. `Ghastly_Mistakes`, an **example customization template**.
 
 We recommend using `HPCC_MagicCastle_slurm` as a guide for your customization/configuration.
-It provides the default customization for a cloud-based HPC cluster using Magic Castle and the Slurm scheduler.
+It provides the default configuration for a cloud-based HPC cluster deployed using Magic Castle and the Slurm scheduler.
 The `Ghastly_Mistakes/` directory provides an example of how customization values can differ from those in the base template.
 You can inspect it to understand how configuration variables and snippets are organized.
 
@@ -71,7 +71,8 @@ Create a configuration file `_config_options.yml` inside your customization dire
 $ nano _config_options.yml
 ```
 
-Set the `snippets` option to the name of the directory containing your custom snippet files:
+The `snippets` option identifies the directory containing your customized snippet files.
+Set it to the name of your customization directory:
 
 ```yaml
 snippets: "YourCustomizationDirectory"
@@ -193,7 +194,7 @@ When adapting these snippets, run the corresponding commands on your target HPC 
 Create the files (and subdirectories) for the snippets that you want to override.
 For example, suppose you want to customize [the output displayed after submitting a batch job with `sbatch` for the `scheduler` episode](https://hpc-carpentry.github.io/hpc-intro/13-scheduler.html#running-a-batch-job) ([page source](https://github.com/hpc-carpentry/hpc-intro/blob/main/episodes/13-scheduler.Rmd)).
 The corresponding snippet in the scheduler episode is `scheduler/basic-job-script.Rmd`.
-Create the matching directory structure in your customization i.e, inside the directory `YourCustomizationDirectory`:
+To override a snippet, recreate its directory structure inside your customization directory, `YourCustomizationDirectory`:
 
 ```sh
 # From the root of the lesson repository
@@ -211,7 +212,7 @@ Then create the customized snippet:
 $ nano basic-job-script.Rmd
 ```
 
-with the content as required, for example:
+Add the customized content to the file. For example:
 
 ````markdown
 ```output
